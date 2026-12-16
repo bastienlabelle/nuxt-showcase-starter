@@ -15,7 +15,6 @@ export default defineContentConfig({
         email: z.string(),
         phone: z.string(),
         address: z.string(),
-        nav: z.array(z.object({ label: z.string(), to: z.string() })),
       }),
     }),
   },

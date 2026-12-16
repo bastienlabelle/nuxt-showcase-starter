@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const { data: settings } = await useAsyncData('settings', () => queryCollection('settings').first())
+const { data: navigation } = await useAsyncData('navigation', () => queryCollectionNavigation('pages'))
 </script>
 
 <template>
@@ -7,8 +7,8 @@ const { data: settings } = await useAsyncData('settings', () => queryCollection(
     <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-4">
       <NuxtLink to="/" class="font-semibold">Nuxt Starter</NuxtLink>
       <nav class="flex gap-4 text-sm">
-        <NuxtLink v-for="item in settings?.nav" :key="item.to" :to="item.to">
-          {{ item.label }}
+        <NuxtLink v-for="item in navigation" :key="item.path" :to="item.path">
+          {{ item.title }}
         </NuxtLink>
       </nav>
     </div>

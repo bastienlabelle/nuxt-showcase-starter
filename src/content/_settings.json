@@ -2,8 +2,5 @@
   "siteName": "Nuxt Starter",
   "email": "contact@example.com",
   "phone": "01 23 45 67 89",
-  "address": "1 rue de l'Exemple, 75000 Paris",
-  "nav": [
-    { "label": "Accueil", "to": "/" }
-  ]
+  "address": "1 rue de l'Exemple, 75000 Paris"
 }
