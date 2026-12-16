@@ -1,75 +1,36 @@
-# Nuxt Minimal Starter
+# Nuxt Starter
 
-Look at the [Nuxt documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
+Static showcase website: Nuxt 4, Nuxt Content, Nuxt Studio, Tailwind CSS 4.
 
 ## Setup
 
-Make sure to install dependencies:
-
 ```bash
-# npm
-npm install
-
-# pnpm
 pnpm install
-
-# yarn
-yarn install
-
-# bun
-bun install
 ```
 
-## Development Server
-
-Start the development server on `http://localhost:3000`:
+## Editing content
 
 ```bash
-# npm
-npm run dev
-
-# pnpm
 pnpm dev
-
-# yarn
-yarn dev
-
-# bun
-bun run dev
 ```
 
-## Production
+The site runs on `http://localhost:3000`. Studio is used locally and edits the files in `content/`. Remember to commit your changes.
 
-Build the application for production:
+- `content/pages/`: one Markdown file per page, the numeric prefix sets the menu order
+- `app/components/content/`: blocks available in pages
+
+## Deployment (static Apache)
 
 ```bash
-# npm
-npm run build
-
-# pnpm
-pnpm build
-
-# yarn
-yarn build
-
-# bun
-bun run build
+pnpm generate
 ```
 
-Locally preview production build:
+Then upload the contents of `.output/public/` to the server root, preferably with rsync (over SSH, only changed files are transferred). Adjust the user, host and path:
 
 ```bash
-# npm
-npm run preview
-
-# pnpm
-pnpm preview
-
-# yarn
-yarn preview
-
-# bun
-bun run preview
+rsync -avz .output/public/ user@example.com:/path/to/www/
 ```
 
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
+Without rsync access, use SFTP, or FTP as a last resort (unencrypted), and include hidden files (`.htaccess`).
+
+Studio is not available in production: it requires an SSR server.
