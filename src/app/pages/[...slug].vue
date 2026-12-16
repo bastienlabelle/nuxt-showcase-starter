@@ -1,9 +1,11 @@
 <script setup lang="ts">
 const route = useRoute()
+// Apache ajoute un slash final aux URL de dossiers : on le retire
+const path = route.path.replace(/(?<=.)\/+$/, '')
 
 const { data: page } = await useAsyncData(
-  `page-${route.path}`,
-  () => queryCollection('pages').path(route.path).first(),
+  `page-${path}`,
+  () => queryCollection('pages').path(path).first(),
 )
 
 if (!page.value) {
