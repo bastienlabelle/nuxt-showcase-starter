@@ -3,11 +3,15 @@ import { z } from 'zod'
 
 export default defineContentConfig({
   collections: {
-    blog: defineCollection({
-      type: 'page',
-      source: 'blog/*.md',
+    settings: defineCollection({
+      type: 'data',
+      source: '_settings.json',
       schema: z.object({
-        date: z.string(),
+        siteName: z.string(),
+        email: z.string(),
+        phone: z.string(),
+        address: z.string(),
+        nav: z.array(z.object({ label: z.string(), to: z.string() })),
       }),
     }),
   },
