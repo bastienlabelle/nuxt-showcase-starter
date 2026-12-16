@@ -1,4 +1,4 @@
-# Nuxt Starter
+# Nuxt Showcase Starter
 
 Static showcase website: Nuxt 4, Nuxt Content, Nuxt Studio, Tailwind CSS 4.
 
