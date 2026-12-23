@@ -7,6 +7,16 @@ export default defineContentConfig({
       type: 'page',
       source: { include: 'pages/*.md', prefix: '/' },
     }),
+    // One entry per file: content/data/team/N-name.json
+    team: defineCollection({
+      type: 'data',
+      source: 'data/team/*.json',
+      schema: z.object({
+        name: z.string(),
+        role: z.string(),
+        order: z.number(),
+      }),
+    }),
     settings: defineCollection({
       type: 'data',
       source: '_settings.json',
