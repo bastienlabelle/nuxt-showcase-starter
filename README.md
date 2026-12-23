@@ -202,3 +202,9 @@ rsync -avz .output/public/ user@example.com:/path/to/www/
 ```
 
 If you use SFTP instead, include hidden files: `.htaccess` sets up the 404 page on Apache.
+
+## License
+
+Created by [Bastien Labelle](https://bastienlabelle.fr) and released under the [MIT License](LICENSE).
+
+The license covers the starter. The content and design you add to your own site remain yours.
